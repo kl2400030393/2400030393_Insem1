@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Details Entry</title>
+
+<style>
+  body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f3f4f6;
+    margin: 0;
+    padding: 40px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #1f2937;
+  }
+
+  .form-container {
+    width: 80%;
+    max-width: 800px;
+    background: white;
+    padding: 20px;
+    margin: 0 auto 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .form-container input, .form-container button {
+    padding: 10px;
+    margin: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+
+  .form-container input:focus {
+    outline: none;
+    border-color: #2563eb;
+  }
+
+  .form-container button {
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-weight: 600;
+  }
+
+  .form-container button:hover {
+    background-color: #1e40af;
+  }
+
+  table {
+    width: 90%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  th {
+    background-color: #2563eb;
+    color: white;
+    cursor: pointer;
+  }
+
+  tr:nth-child(even) {
+    background-color: #f9fafb;
+  }
+
+  tr:hover {
+    background-color: #e0f2fe;
+  }
+
+  .arrow {
+    margin-left: 6px;
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<h2>Employee Details Form</h2>
+
+<div class="form-container">
+  <input type="text" id="empId" placeholder="Employee ID">
+  <input type="text" id="empName" placeholder="Employee Name">
+  <input type="text" id="empDept" placeholder="Department">
+  <input type="number" id="empSalary" placeholder="Salary">
+  <button onclick="addEmployee()">Add Employee</button>
+</div>
+
+<table id="employeeTable">
+  <thead>
+    <tr>
+      <th onclick="sortTable(0)">ID <span class="arrow">⇅</span></th>
+      <th onclick="sortTable(1)">Name <span class="arrow">⇅</span></th>
+      <th onclick="sortTable(2)">Department <span class="arrow">⇅</span></th>
+      <th onclick="sortTable(3)">Salary <span class="arrow">⇅</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Dynamic rows appear here -->
+  </tbody>
+</table>
+
+<script>
+function addEmployee() {
+  const id = document.getElementById("empId").value.trim();
+  const name = document.getElementById("empName").value.trim();
+  const dept = document.getElementById("empDept").value.trim();
+  const salary = document.getElementById("empSalary").value.trim();
+
+  if (!id || !name || !dept || !salary) {
+    alert("Please fill in all fields!");
+    return;
+  }
+
+  const table = document.getElementById("employeeTable").getElementsByTagName("tbody")[0];
+  const newRow = table.insertRow();
+
+  newRow.insertCell(0).innerText = id;
+  newRow.insertCell(1).innerText = name;
+  newRow.insertCell(2).innerText = dept;
+  newRow.insertCell(3).innerText = salary;
+
+  // Clear inputs after adding
+  document.getElementById("empId").value = "";
+  document.getElementById("empName").value = "";
+  document.getElementById("empDept").value = "";
+  document.getElementById("empSalary").value = "";
+}
+
+function sortTable(columnIndex) {
+  const table = document.getElementById("employeeTable");
+  const tbody = table.tBodies[0];
+  const rows = Array.from(tbody.rows);
+  const isAscending = table.getAttribute("data-sort-dir") !== "asc";
+
+  rows.sort((a, b) => {
+    let x = a.cells[columnIndex].innerText.toLowerCase();
+    let y = b.cells[columnIndex].innerText.toLowerCase();
+
+    if (!isNaN(x) && !isNaN(y)) {
+      x = Number(x);
+      y = Number(y);
+    }
+
+    return isAscending ? (x > y ? 1 : -1) : (x < y ? 1 : -1);
+  });
+
+  rows.forEach(row => tbody.appendChild(row));
+  table.setAttribute("data-sort-dir", isAscending ? "asc" : "desc");
+}
+</script>
+
+</body>
+</html>
